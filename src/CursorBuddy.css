@@ -1,0 +1,170 @@
+
+.techbot {
+  --look-x: 0;
+  --look-y: 0;
+
+  position: fixed;
+  z-index: 80;
+  right: 25px;
+  bottom: 18px;
+  width: 100px;
+  height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* GREETING */
+
+.techbot-greeting {
+  position: absolute;
+  right: 75px;
+  top: 25px;
+  width: 135px;
+  padding: 10px;
+  border: 1px solid #dceaff;
+  border-radius: 12px;
+  color: #172033;
+  background: white;
+  box-shadow: 0 5px 18px #17203316;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ANTENNA */
+
+.techbot-antenna {
+  width: 4px;
+  height: 17px;
+  margin-bottom: -2px;
+  background: #087cf0;
+  position: relative;
+}
+
+.techbot-antenna span {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff7029;
+}
+
+/* HEAD */
+
+.techbot-head {
+  position: relative;
+  width: 75px;
+  height: 53px;
+  z-index: 2;
+  border: 3px solid #087cf0;
+  border-radius: 17px;
+  background: #ffffff;
+  transform:
+    translate(
+      calc(var(--look-x) * 7px),
+      calc(var(--look-y) * 5px)
+    )
+    rotate(calc(var(--look-x) * 9deg));
+  transition: transform 100ms ease-out;
+}
+
+/* EARS */
+
+.techbot-ear {
+  position: absolute;
+  top: 13px;
+  width: 8px;
+  height: 19px;
+  border-radius: 5px;
+  background: #ff7029;
+}
+
+.techbot-ear.left {
+  left: -9px;
+}
+
+.techbot-ear.right {
+  right: -9px;
+}
+
+/* FACE */
+
+.techbot-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+/* EYES */
+
+.techbot-eyes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  transform: translate(
+    calc(var(--look-x) * 4px),
+    calc(var(--look-y) * 3px)
+  );
+  transition: transform 100ms ease-out;
+}
+
+.techbot-eyes span {
+  width: 9px;
+  height: 12px;
+  border-radius: 50%;
+  background: #087cf0;
+}
+
+/* SMILE */
+
+.techbot-mouth {
+  width: 19px;
+  height: 8px;
+  border-bottom: 3px solid #ff7029;
+  border-radius: 50%;
+}
+
+/* NECK */
+
+.techbot-neck {
+  width: 13px;
+  height: 8px;
+  background: #087cf0;
+}
+
+/* BODY */
+
+.techbot-body {
+  width: 46px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #087cf0;
+  border-radius: 10px 10px 7px 7px;
+  color: #087cf0;
+  background: #eaf3ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 500px) {
+  .techbot {
+    right: 12px;
+    bottom: 12px;
+    transform: scale(.85);
+    transform-origin: bottom right;
+  }
+
+  .techbot-greeting {
+    width: 115px;
+    right: 69px;
+  }
+}
